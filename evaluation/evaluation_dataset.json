@@ -1,0 +1,84 @@
+[
+    {
+        "sample_id": "LEAVE-001",
+        "question": "How many annual leave days are employees entitled to per calendar year?",
+        "expected_answer": "Eligible employees are entitled to 20 annual leave days per calendar year.",
+        "relevant_documents": [
+            "test_leave_policy.txt"
+        ]
+    },
+    {
+        "sample_id": "LEAVE-002",
+        "question": "Who approves employee annual leave requests?",
+        "expected_answer": "Employees must submit leave requests to their reporting managers for approval.",
+        "relevant_documents": [
+            "test_leave_policy.txt",
+            "test_policy.docx"
+        ]
+    },
+    {
+        "sample_id": "LEAVE-003",
+        "question": "What happens to unused annual leave?",
+        "expected_answer": "Unused annual leave is subject to the company's leave carry-forward policy.",
+        "relevant_documents": [
+            "test_leave_policy.txt"
+        ]
+    },
+    {
+        "sample_id": "LEAVE-004",
+        "question": "What is the annual leave entitlement, and who approves leave requests?",
+        "expected_answer": "Eligible employees receive 20 annual leave days per calendar year. Reporting managers approve leave requests.",
+        "relevant_documents": [
+            "test_leave_policy.txt",
+            "test_policy.docx"
+        ]
+    },
+    {
+        "sample_id": "LEAVE-005",
+        "question": "How many annual leave days are provided, and what happens to unused days?",
+        "expected_answer": "Employees are entitled to 20 annual leave days per calendar year. Unused annual leave is subject to the company's leave carry-forward policy.",
+        "relevant_documents": [
+            "test_leave_policy.txt"
+        ]
+    },
+    {
+        "sample_id": "LEAVE-006",
+        "question": "What is the process for requesting annual leave?",
+        "expected_answer": "Employees must submit leave requests to their reporting managers for approval.",
+        "relevant_documents": [
+            "test_leave_policy.txt",
+            "test_policy.docx"
+        ]
+    },
+    {
+        "sample_id": "LEAVE-007",
+        "question": "Does the company allow unused annual leave to be carried forward?",
+        "expected_answer": "Unused annual leave is subject to the company's leave carry-forward policy. The specific carry-forward conditions are not provided in the available document.",
+        "relevant_documents": [
+            "test_leave_policy.txt"
+        ]
+    },
+    {
+        "sample_id": "LEAVE-008",
+        "question": "What is the company's maternity leave policy?",
+        "expected_answer": "The available documents do not provide information about the company's maternity leave policy.",
+        "relevant_documents": []
+    },
+    {
+        "sample_id": "LEAVE-009",
+        "question": "How many annual leave days can an eligible employee take?",
+        "expected_answer": "An eligible employee can take 20 annual leave days per calendar year.",
+        "relevant_documents": [
+            "test_leave_policy.txt"
+        ]
+    },
+    {
+        "sample_id": "LEAVE-010",
+        "question": "Who should employees approach to get annual leave approved?",
+        "expected_answer": "Employees should submit their leave requests to their reporting managers for approval.",
+        "relevant_documents": [
+            "test_leave_policy.txt",
+            "test_policy.docx"
+        ]
+    }
+]

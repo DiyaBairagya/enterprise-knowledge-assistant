@@ -1,0 +1,37 @@
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyd
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+
+# Generated data
+vector_db/
+data/uploads/
+logs/
+evaluation/evaluation_report/
+
+# Model cache
+.cache/
+huggingface/
+
+# Logs and generated artifacts
+*.log
+.coverage
+htmlcov/
+.streamlit/secrets.toml
