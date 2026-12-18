@@ -35,3 +35,6 @@ huggingface/
 .coverage
 htmlcov/
 .streamlit/secrets.toml
+
+# GitHub editor and agent configuration
+.github/
