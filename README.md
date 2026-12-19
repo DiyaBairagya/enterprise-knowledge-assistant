@@ -26,7 +26,6 @@ Built using **Retrieval-Augmented Generation (RAG)**, FastAPI, Streamlit, Google
 | Architecture | [System Architecture](docs/ARCHITECTURE.md) |
 | Implementation Log | [Implementation Details](docs/IMPLEMENTATION_LOG.md) |
 
-> The YouTube and PDF links will be activated once the corresponding deliverables are published.
 
 ---
 
@@ -233,9 +232,11 @@ enterprise-knowledge-assistant/
 │   └── test_documents/
 │
 ├── docs/
+│   ├── images/
+│   ├── report/
+│   │   └── Enterprise_GenAI_Knowledge_Assistant_Technical_Report.pdf
 │   ├── ARCHITECTURE.md
-│   ├── IMPLEMENTATION_LOG.md
-│   └── report.pdf
+│   └── IMPLEMENTATION_LOG.md
 │
 ├── evaluation/
 │   ├── consistency_check.py
@@ -270,7 +271,7 @@ A LangSmith API key is optional.
 ### 1. Clone the repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone https://github.com/DiyaBairagya/enterprise-knowledge-assistant.git
 cd enterprise-knowledge-assistant
 ```
 
