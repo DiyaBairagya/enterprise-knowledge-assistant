@@ -1,207 +1,462 @@
 # Enterprise GenAI Knowledge Assistant
 
-An enterprise-oriented knowledge assistant that lets employees ask
-natural-language questions about internal documents. It uses
-retrieval-augmented generation (RAG), local semantic embeddings,
-department- and role-aware retrieval, source citations, evaluation, and
-monitoring.
+An enterprise-oriented AI knowledge assistant that enables employees to ask natural-language questions about internal company documents and receive context-grounded answers with source citations.
 
-## Features
+Built using **Retrieval-Augmented Generation (RAG)**, FastAPI, Streamlit, Google Gemini, Sentence Transformers and ChromaDB, the application demonstrates how enterprise knowledge can be organized, retrieved and accessed through a role-aware AI interface.
 
--   **Document ingestion:** PDF, DOCX, and TXT files; CSV and Excel
-    files have separate structured-data loading support.
--   **Semantic retrieval:** Sentence Transformers (`all-MiniLM-L6-v2`)
-    creates local 384-dimensional embeddings stored in persistent
-    ChromaDB.
--   **Grounded answers:** Google Gemini generates answers from retrieved
-    context, with source references attached to responses.
--   **Access control:** JWT authentication, role checks, department
-    filtering, and per-document allowed-role filtering are enforced by
-    the backend.
--   **Guardrails:** NeMo Guardrails applies configured regex checks to
-    user input and assistant output. The RAG pipeline also handles
-    unsupported questions.
--   **Evaluation:** Custom evaluation metrics and RAGAS metrics are
-    available through the evaluation workflow.
--   **Observability:** LangSmith tracing is configured for RAG
-    operations.
--   **User interface:** Streamlit pages for chat, document management,
-    evaluation, and system monitoring.
+<p align="center">
 
-## Architecture
+  ![Python](https://img.shields.io/badge/Python-3.11-blue?logo=python)
+  ![FastAPI](https://img.shields.io/badge/FastAPI-Backend-009688?logo=fastapi)
+  ![Streamlit](https://img.shields.io/badge/Streamlit-Frontend-FF4B4B?logo=streamlit)
+  ![RAG](https://img.shields.io/badge/Architecture-RAG-purple)
+  ![ChromaDB](https://img.shields.io/badge/Vector%20Database-ChromaDB-orange)
+  ![Status](https://img.shields.io/badge/Status-Prototype-yellow)
 
-The application runs as two processes:
+</p>
 
--   **FastAPI backend:** authentication, API routes, ingestion,
-    retrieval, RAG orchestration, access control, ChromaDB access,
-    evaluation, and monitoring.
--   **Streamlit frontend:** user interface that communicates with
-    FastAPI over HTTP.
+---
 
-Only the FastAPI process accesses the persistent ChromaDB directory. See
-[`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the detailed design.
+## Demo and Documentation
 
-## Technology stack
+| Resource | Link |
+|---|---|
+| Application Demo | [Watch the demo on YouTube](https://youtu.be/vEWiceucL_E) |
+| Technical Report | [Read the detailed PDF report](docs/report/Enterprise_GenAI_Knowledge_Assistant_Technical_Report.pdf) |
+| Architecture | [System Architecture](docs/ARCHITECTURE.md) |
+| Implementation Log | [Implementation Details](docs/IMPLEMENTATION_LOG.md) |
 
-  Area                      Technology
-  ------------------------- -------------------------------------------
-  Frontend                  Streamlit
-  Backend API               FastAPI, Uvicorn
-  Validation and schemas    Pydantic
-  LLM                       Google Gemini via `google-genai`
-  Embeddings                Sentence Transformers, `all-MiniLM-L6-v2`
-  Vector store              ChromaDB
-  Structured file loading   Pandas
-  PDF / DOCX extraction     PyMuPDF, python-docx
-  Authentication            JWT, bcrypt / Passlib
-  Guardrails                NeMo Guardrails
-  Evaluation                Custom metrics, RAGAS
-  Tracing                   LangSmith
-  Tests                     Pytest, HTTPX
+> The YouTube and PDF links will be activated once the corresponding deliverables are published.
 
-## Requirements
+---
 
--   Windows, macOS, or Linux
--   Python 3.11
--   Git (optional, for version control)
--   A Google Gemini API key for answer generation and RAGAS LLM-based
-    evaluation
--   A LangSmith tracing key is optional; tracing can be disabled if it
-    is not configured
+## Overview
 
-API availability, quotas, and any applicable usage charges are
-controlled by the provider. Do not assume external API calls are
-unlimited or permanently free.
+Organizations maintain large amounts of information across policies, operational documents, employee guidelines and internal knowledge repositories.
 
-## Setup
+Finding relevant information manually can be time-consuming. Traditional keyword-based search also struggles to understand the intent behind natural-language questions.
 
-### 1. Clone or open the project
+The Enterprise GenAI Knowledge Assistant addresses this problem through a RAG-based architecture.
 
-``` powershell
-git clone <your-repository-url>
+Users can ask questions in natural language. The system retrieves relevant document content, supplies it to a language model and generates an answer supported by retrieved context.
+
+The application also incorporates authentication, role-based access restrictions, document-level permissions, source citations, evaluation and monitoring.
+
+## Key Features & Application Screenshots
+
+### 1. Authentication and Access Control
+
+- JWT-based authentication and secure password hashing.
+- Role-based authorization for different user categories.
+- Department-aware document retrieval.
+- Per-document allowed-role restrictions.
+- Backend-side permission enforcement.
+
+![Login Page](docs/images/01-login.png)
+
+*Figure 1: Secure login interface.*
+
+---
+
+### 2. AI Knowledge Assistant
+
+- Natural-language question answering using Retrieval-Augmented Generation (RAG).
+- Semantic retrieval powered by Sentence Transformers.
+- Context-grounded responses generated using Google Gemini.
+- Source citations for retrieved information.
+- Handling of questions when sufficient supporting context is unavailable.
+
+![AI Knowledge Assistant](docs/images/02-chat-assistant.png)
+
+*Figure 2: AI-powered enterprise knowledge assistant with source citations.*
+
+---
+
+### 3. Document Management
+
+- Administrative document upload and management.
+- Supports PDF, DOCX and TXT formats.
+- Document processing, text extraction and chunking.
+- Access restrictions based on departments and roles.
+
+![Document Management](docs/images/03-document-upload.png)
+
+*Figure 3: Document upload and management interface.*
+
+---
+
+### 4. RAG Evaluation
+
+- Custom evaluation metrics for assessing retrieval and response quality.
+- RAGAS-based evaluation workflow.
+- Assessment of faithfulness, answer relevance, citation correctness and retrieval precision.
+- Evaluation dashboard for reviewing performance.
+
+![Evaluation Dashboard](docs/images/04-evaluation-dashboard.png)
+
+*Figure 4: RAG evaluation dashboard.*
+
+![Evaluation Results](docs/images/05-evaluation-results.png)
+
+*Figure 5: Detailed evaluation results.*
+
+---
+
+### 5. Guardrails
+
+- NeMo Guardrails integration.
+- Configured regex-based input and output checks.
+- Basic handling of unsupported or potentially unsafe requests.
+
+![Guardrails](docs/images/06-guardrails.png)
+
+*Figure 6: Guardrails interface and validation.*
+
+---
+
+### 6. Observability with LangSmith
+
+- LangSmith tracing integration.
+- Visibility into RAG pipeline execution.
+- Inspection of inputs, outputs, retrieval details and execution latency.
+
+![LangSmith Dashboard](docs/images/07-langsmith-dashboard.png)
+
+*Figure 7: LangSmith project dashboard.*
+
+![LangSmith Tracing](docs/images/08-langsmith-tracing.png)
+
+*Figure 8: RAG pipeline execution trace.*
+
+---
+
+### 7. System Monitoring
+
+- Application health monitoring.
+- Vector-store health checks.
+- System monitoring dashboard.
+
+![System Monitoring](docs/images/09-system-monitoring.png)
+
+*Figure 9: Application and system monitoring dashboard.*
+---
+
+## System Architecture
+
+The application follows a two-process architecture with a separate frontend and backend.
+
+```mermaid
+flowchart TD
+    U[Employee / Admin] --> UI[Streamlit Frontend]
+    UI --> API[FastAPI Backend]
+
+    API --> AUTH[Authentication and Authorization]
+    API --> ING[Document Ingestion]
+    API --> RET[Semantic Retrieval]
+    API --> RAG[RAG Pipeline]
+    API --> EVAL[Evaluation Services]
+    API --> MON[Monitoring]
+
+    ING --> EMB[Sentence Transformers]
+    EMB --> DB[(ChromaDB)]
+
+    RET --> DB
+    RET --> RAG
+
+    RAG --> LLM[Google Gemini]
+    RAG --> CIT[Source Citations]
+
+    EVAL --> RAG
+    MON --> OBS[LangSmith / Health Checks]
+```
+
+### Request Flow
+
+1. A user authenticates through the Streamlit interface.
+2. The frontend communicates with the FastAPI backend over HTTP.
+3. The backend validates the user's identity and permissions.
+4. The semantic retrieval component searches the vector database.
+5. Retrieved content is filtered according to the user's department and document permissions.
+6. Relevant context is passed to the RAG pipeline.
+7. Google Gemini generates a context-grounded response.
+8. The response and its source references are returned to the frontend.
+
+**Design decision:** Only the FastAPI backend accesses the persistent ChromaDB directory. The Streamlit frontend communicates with the backend through API requests.
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for additional design details.
+
+---
+
+## Technology Stack
+
+| Component | Technology |
+|---|---|
+| Programming Language | Python 3.11 |
+| Frontend | Streamlit |
+| Backend | FastAPI, Uvicorn |
+| Data Validation | Pydantic |
+| Language Model | Google Gemini |
+| LLM Integration | Google Gen AI SDK |
+| Embedding Model | Sentence Transformers |
+| Vector Database | ChromaDB |
+| Document Processing | PyMuPDF, python-docx |
+| Structured Data | Pandas, OpenPyXL |
+| Authentication | JWT, Passlib |
+| Guardrails | NeMo Guardrails |
+| Evaluation | Custom Metrics, RAGAS |
+| Observability | LangSmith |
+| Testing | Pytest, HTTPX |
+
+---
+
+## Project Structure
+
+```text
+enterprise-knowledge-assistant/
+│
+├── backend/
+│   ├── api/
+│   │   └── routes/
+│   ├── core/
+│   ├── embeddings/
+│   ├── guardrails/
+│   ├── ingestion/
+│   ├── rag/
+│   ├── retrieval/
+│   ├── schemas/
+│   ├── services/
+│   ├── ui/
+│   └── vector_store/
+│
+├── data/
+│   ├── company_documents/
+│   └── test_documents/
+│
+├── docs/
+│   ├── ARCHITECTURE.md
+│   ├── IMPLEMENTATION_LOG.md
+│   └── report.pdf
+│
+├── evaluation/
+│   ├── consistency_check.py
+│   ├── custom_metrics.py
+│   ├── evaluation_dataset.json
+│   └── run_evaluation.py
+│
+├── scripts/
+├── tests/
+├── ui/
+│   └── pages/
+│
+├── app.py
+├── requirements.txt
+├── .env.example
+└── README.md
+```
+
+---
+
+## Installation and Setup
+
+### Prerequisites
+
+- Python 3.11
+- Git
+- Google Gemini API key for LLM-based generation and RAGAS evaluation
+- Internet access for initial dependency and embedding-model downloads
+
+A LangSmith API key is optional.
+
+### 1. Clone the repository
+
+```bash
+git clone <YOUR_GITHUB_REPOSITORY_URL>
 cd enterprise-knowledge-assistant
 ```
 
-If the project is already on your computer, open its root directory in
-VS Code instead.
+### 2. Create a virtual environment
 
-### 2. Create and activate a virtual environment
+**Windows PowerShell:**
 
-``` powershell
+```powershell
 py -3.11 -m venv .venv
+
 Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+
 .\.venv\Scripts\Activate.ps1
+```
+
+**Linux / macOS:**
+
+```bash
+python3.11 -m venv .venv
+source .venv/bin/activate
 ```
 
 ### 3. Install dependencies
 
-``` powershell
+```bash
 python -m pip install --upgrade pip
 pip install -r requirements.txt
 ```
 
-The first embedding-model use may download `all-MiniLM-L6-v2`. The model
-then runs locally.
+The first use of the embedding model may download `all-MiniLM-L6-v2`. Subsequent embedding operations run locally.
 
 ### 4. Configure environment variables
 
-Create a `.env` file in the project root using `.env.example` as the
-template. Set your own values for:
+Create a `.env` file in the project root using `.env.example` as the template.
 
--   `GOOGLE_API_KEY`
--   `JWT_SECRET_KEY`
--   Demo-user passwords (`DEMO_HR_PASSWORD`, `DEMO_IT_PASSWORD`,
-    `DEMO_FINANCE_PASSWORD`, `DEMO_ADMIN_PASSWORD`)
+Configure the following values:
 
-Keep `.env` private. Never commit API keys, JWT secrets, or passwords.
-Use strong, unique values for secrets.
+| Variable | Purpose |
+|---|---|
+| `GOOGLE_API_KEY` | Gemini API authentication |
+| `JWT_SECRET_KEY` | JWT signing secret |
+| `DEMO_HR_PASSWORD` | HR demo account |
+| `DEMO_IT_PASSWORD` | IT demo account |
+| `DEMO_FINANCE_PASSWORD` | Finance demo account |
+| `DEMO_ADMIN_PASSWORD` | Admin demo account |
 
-### 5. Start the backend
+Use your own strong secrets and passwords.
 
-From the project root, with the virtual environment activated:
+**Never commit `.env` or expose API keys, JWT secrets or passwords.**
 
-``` powershell
+### 5. Start the FastAPI backend
+
+From the project root:
+
+```bash
 uvicorn backend.api.main:app --host 127.0.0.1 --port 8000 --workers 1
 ```
 
-The API documentation is available at `http://127.0.0.1:8000/docs` while
-the backend is running.
+API documentation:
 
-### 6. Start the frontend
+```text
+http://127.0.0.1:8000/docs
+```
 
-Open a second terminal, activate the same virtual environment, and run:
+### 6. Start the Streamlit frontend
 
-``` powershell
+Open a second terminal, activate the virtual environment and run:
+
+```bash
 streamlit run app.py --server.port 8501
 ```
 
-Open `http://localhost:8501` in your browser.
+Open the application:
 
-## Using the application
+```text
+http://localhost:8501
+```
 
-1.  Sign in with a configured demo account.
-2.  Use **Chat Assistant** to ask questions about documents accessible
-    to that user.
-3.  As an Admin, use **Document Management** to upload and delete
-    supported documents and review the persisted document list.
-4.  Use **Evaluation Dashboard** to run and review evaluation results.
-5.  Use **System Monitoring** to inspect application and vector-store
-    health.
+---
 
-The UI hides administrative pages from non-admin users, and the backend
-independently enforces authorization. Hiding a page is not treated as a
-security boundary.
+## Using the Application
 
-## Evaluation
+1. Sign in using a configured demo account.
+2. Navigate to the Chat Assistant.
+3. Ask questions about documents accessible to your account.
+4. Review the generated response and source references.
+5. Sign in as an administrator to access Document Management.
+6. Upload or manage supported documents.
+7. Open the Evaluation Dashboard to run and review evaluation results.
+8. Use System Monitoring to inspect application and vector-store health.
 
-The evaluation dataset is stored in
-`evaluation/evaluation_dataset.json`. The evaluation workflow produces
-custom metric results and, when requested, RAGAS results. Run:
+The backend independently enforces authorization. Hiding administrative pages in the frontend is not treated as a security boundary.
 
-``` powershell
+---
+
+## Evaluation Framework
+
+The project includes a custom evaluation workflow and RAGAS integration.
+
+The evaluation dataset is maintained at:
+
+```text
+evaluation/evaluation_dataset.json
+```
+
+### Run Custom Evaluation
+
+```bash
 python -m evaluation.run_evaluation
 ```
 
-To include RAGAS metrics:
+### Run Evaluation with RAGAS
 
-``` powershell
+```bash
 python -m evaluation.run_evaluation --ragas
 ```
 
-RAGAS invokes model and embedding services. It can consume API quota and
-may be affected by provider rate limits or temporary service errors.
-Avoid repeated full runs when a previous report is sufficient.
+### Evaluation Dimensions
 
-Reports are written under `evaluation/evaluation_report/`.
+| Metric | Purpose |
+|---|---|
+| Answer Relevance | Measures how well the response addresses the question |
+| Faithfulness | Measures whether the response is supported by retrieved context |
+| Citation Correctness | Checks the correctness of source references |
+| Retrieval Precision | Evaluates the relevance of retrieved content |
+| Context Precision | Assesses the relevance of retrieved context |
+| Context Recall | Assesses whether relevant information is retrieved |
+| Response Latency | Measures response-generation time |
 
-## Security and limitations
+Evaluation reports are generated under:
 
--   Backend JWT validation and role checks protect API endpoints.
--   Semantic retrieval filters by the user's department and then checks
-    document allowed roles before returning chunks to the RAG pipeline.
--   The current semantic retrieval implementation uses a bounded
-    candidate set; it is a prototype approach and should be load-tested
-    and redesigned for large enterprise corpora.
--   NeMo checks currently use configured regex patterns. They are useful
-    safeguards but do not provide comprehensive prompt-injection or
-    data-loss prevention.
--   Structured CSV/XLSX loading and retrieval components exist, but
-    end-to-end structured and hybrid query execution are not connected
-    to the RAG pipeline yet.
--   The current query router uses deterministic heuristics, not an AI
-    classifier.
--   The application is a local development prototype, not a production
-    deployment. Production use would require additional security review,
-    scalability testing, operational controls, backup/recovery, and
-    deployment hardening.
+```text
+evaluation/evaluation_report/
+```
 
-## Project documentation
+The generated reports are excluded from Git. Final evaluation results and their interpretation are documented separately in the technical PDF report.
 
--   [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) --- components, data
-    flow, security, and design decisions.
--   [`docs/IMPLEMENTATION_LOG.md`](docs/IMPLEMENTATION_LOG.md) ---
-    implementation status and verification summary.
+---
+
+## Security Considerations
+
+Security-related implementation includes:
+
+- JWT-based authentication.
+- Hashed user passwords.
+- Role-based API authorization.
+- Department-level access filtering.
+- Document-level role restrictions.
+- Backend-side permission enforcement.
+- Environment-based secret configuration.
+
+The application is a prototype and should not be treated as production-ready enterprise infrastructure.
+
+---
+
+## Current Limitations
+
+The following limitations are acknowledged in the current implementation:
+
+1. Structured CSV/XLSX loading and retrieval components exist, but end-to-end structured and hybrid query execution is not yet connected to the RAG pipeline.
+2. The current query router uses deterministic heuristics rather than an AI-based classifier.
+3. Guardrail checks currently rely on configured regex patterns and do not provide comprehensive prompt-injection or data-loss prevention.
+4. Semantic retrieval uses a bounded candidate set and requires further scalability evaluation for large enterprise corpora.
+5. The current application is designed as a local development prototype and requires additional deployment hardening before production use.
+
+---
+
+## Future Improvements
+
+Potential areas for further development include:
+
+- End-to-end structured and hybrid retrieval.
+- More advanced query classification and routing.
+- Improved prompt-injection and sensitive-data protection.
+- Expanded automated evaluation datasets.
+- Retrieval optimization for larger document collections.
+- Production-grade deployment, monitoring and scalability.
+- Enhanced observability and performance analysis.
+
+---
 
 ## License
 
-Add the license selected for this project before public distribution.
+A license should be added before public distribution. Until then, no open-source reuse permissions are granted by this repository.
+
+---
+
+**Enterprise GenAI Knowledge Assistant**
+*Bringing enterprise knowledge closer through retrieval-augmented generation.*

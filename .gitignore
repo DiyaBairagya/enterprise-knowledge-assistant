@@ -38,3 +38,6 @@ htmlcov/
 
 # GitHub editor and agent configuration
 .github/
+
+# Demo recording
+demo.mp4
