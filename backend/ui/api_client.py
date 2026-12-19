@@ -2,11 +2,24 @@ import os
 from typing import Any
 
 import httpx
+import streamlit as st
 
-API_BASE_URL = os.getenv(
-    "API_BASE_URL",
-    "http://127.0.0.1:8000",
-).rstrip("/")
+
+def get_api_base_url() -> str:
+    """Get the backend URL from environment variables or Streamlit secrets."""
+
+    api_url = os.getenv("API_BASE_URL")
+
+    if not api_url:
+        try:
+            api_url = st.secrets.get("API_BASE_URL")
+        except Exception:
+            api_url = None
+
+    return (api_url or "http://127.0.0.1:8000").rstrip("/")
+
+
+API_BASE_URL = get_api_base_url()
 
 DEFAULT_TIMEOUT = 30.0
 CHAT_TIMEOUT = 120.0
